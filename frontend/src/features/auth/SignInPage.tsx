@@ -35,13 +35,13 @@ export function SignInPage() {
   const returnTo = `${location.pathname}${search ? `?${search}` : ''}`;
 
   return (
-    <main className={styles.center}>
+    <main className={styles.page}>
       <title>Sign in — RepoPilot</title>
+      <div className={styles.brand}>
+        <BrandMark />
+        <span>RepoPilot</span>
+      </div>
       <div className={styles.panel}>
-        <div className={styles.brand}>
-          <BrandMark size={40} />
-          <span>RepoPilot</span>
-        </div>
         <h1 className={styles.title}>Sign in to RepoPilot</h1>
         <p className={styles.lead}>
           AI-assisted review of GitHub pull requests. Sign in with GitHub to run reviews and browse

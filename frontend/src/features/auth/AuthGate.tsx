@@ -19,7 +19,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
   if (state.status === 'error') {
     return (
       <div className={styles.center}>
-        <div className={styles.panel}>
+        <div className={styles.unavailable}>
           <h1 className="visually-hidden">RepoPilot is unavailable</h1>
           <ErrorPanel error={state.error} onRetry={retry} />
         </div>

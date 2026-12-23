@@ -6,6 +6,21 @@
   fill: var(--text);
 }
 
-.fg {
+.gutter {
   stroke: var(--bg);
+  opacity: 0.45;
+}
+
+.line {
+  stroke: var(--bg);
+}
+
+.caret {
+  stroke: #9aa8ff;
+}
+
+@media (prefers-color-scheme: dark) {
+  .caret {
+    stroke: #2438c9;
+  }
 }

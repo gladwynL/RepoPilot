@@ -1,92 +1,104 @@
-.risk {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding: 0.9rem 1rem;
-  border: 1px solid;
-  border-radius: var(--radius-md);
-}
-
-.glyph {
-  flex: none;
-  width: 22px;
-  height: 22px;
-  margin-top: 0.1rem;
-}
-
 .caption {
   color: var(--text-muted);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .label {
-  font-size: 1.15rem;
-  font-weight: 650;
+  color: var(--ink);
+  font-size: 1.75rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
 }
 
 .description {
-  margin-top: 0.1rem;
+  margin-top: 0.65rem;
   color: var(--text-muted);
+}
+
+.scale {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.scale > span {
+  height: 8px;
+  background: var(--track);
+}
+
+.scale > .filled {
+  background: var(--ink);
+}
+
+.risk .scale {
+  margin-top: 0.65rem;
+}
+
+.tally {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2px;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tallyCount {
+  display: block;
+  color: var(--ink);
+  font-size: 1.375rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.tallyLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--ink);
   font-size: 0.875rem;
+}
+
+.tallyLabel svg {
+  flex: none;
+  width: 12px;
+  height: 12px;
 }
 
 .inline {
   display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  font-weight: 500;
+  align-items: baseline;
+  gap: 0.65rem;
+  color: var(--ink);
+  font-weight: 650;
   white-space: nowrap;
 }
 
-.risk.low,
-.risk.none {
-  background: var(--surface-subtle);
+.inline .scale {
+  flex: none;
+  align-self: center;
+  width: 3.25rem;
+}
+
+/* Declared on each element that carries a level, so nested levels keep their own ink. */
+.none,
+.zero {
+  --ink: var(--text-muted);
 }
 
 .low {
-  color: var(--info-fg);
-  border-color: var(--info-border);
+  --ink: var(--low);
 }
 
 .medium {
-  color: var(--warning-fg);
-  background: var(--warning-bg);
-  border-color: var(--warning-border);
+  --ink: var(--medium);
 }
 
 .high {
-  color: var(--severe-fg);
-  background: var(--severe-bg);
-  border-color: var(--severe-border);
+  --ink: var(--high);
 }
 
 .critical {
-  color: var(--danger-fg);
-  background: var(--danger-bg);
-  border-color: var(--danger-border);
-}
-
-.none {
-  color: var(--neutral-fg);
-  border-color: var(--neutral-border);
-}
-
-.inline.medium,
-.inline.high,
-.inline.critical {
-  background: none;
-}
-
-.risk .label,
-.risk .caption,
-.risk .description {
-  color: inherit;
-}
-
-.risk .caption,
-.risk .description {
-  opacity: 0.85;
+  --ink: var(--critical);
 }

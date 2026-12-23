@@ -51,34 +51,38 @@ export function AppShell() {
             <BrandMark />
             <span className={styles.brandName}>RepoPilot</span>
           </Link>
-          <nav aria-label="Main" className={styles.nav}>
-            <NavLink to="/" end className={navClassName}>
-              Dashboard
-            </NavLink>
-            <NavLink to="/reviews" className={navClassName}>
-              History
-            </NavLink>
-          </nav>
-          <UserMenu />
-          <a
-            href={REPOSITORY_URL}
-            className={styles.repoLink}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="RepoPilot on GitHub (opens in a new tab)"
-          >
-            <Icon name="github" size={18} />
-          </a>
+          <div className={styles.bar}>
+            <nav aria-label="Main" className={styles.nav}>
+              <NavLink to="/" end className={navClassName}>
+                Dashboard
+              </NavLink>
+              <NavLink to="/reviews" className={navClassName}>
+                History
+              </NavLink>
+            </nav>
+            <UserMenu />
+            <a
+              href={REPOSITORY_URL}
+              className={styles.repoLink}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="RepoPilot on GitHub (opens in a new tab)"
+            >
+              <Icon name="github" size={18} />
+            </a>
+          </div>
         </div>
       </header>
       <main id="main" className={styles.main} tabIndex={-1}>
         <Outlet />
       </main>
       <footer className={styles.footer}>
-        <p>
-          RepoPilot produces AI-assisted review suggestions. Findings can be wrong or incomplete —
-          verify before acting on them.
-        </p>
+        <div className={styles.footerInner}>
+          <p>
+            RepoPilot produces AI-assisted review suggestions. Findings can be wrong or incomplete —
+            verify before acting on them.
+          </p>
+        </div>
       </footer>
     </div>
   );

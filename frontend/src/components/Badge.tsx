@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import styles from './Badge.module.css';
 
-export type Tone = 'neutral' | 'info' | 'success' | 'warning' | 'severe' | 'danger';
+export type Tone = 'neutral' | 'info' | 'success' | 'warning';
 
 interface BadgeProps {
   tone?: Tone;
@@ -10,7 +10,7 @@ interface BadgeProps {
   children: ReactNode;
 }
 
-/** Colored label. Always pair color with text (and ideally an icon); never color alone. */
+/** Inline status label. Always pair color with text (and ideally an icon); never color alone. */
 export function Badge({ tone = 'neutral', icon, title, children }: BadgeProps) {
   return (
     <span className={`${styles.badge} ${styles[tone]}`} title={title}>

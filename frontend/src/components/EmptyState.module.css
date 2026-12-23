@@ -1,57 +1,63 @@
 .empty {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.35rem;
-  padding: 2.25rem 1rem;
-  text-align: center;
-}
-
-.compact {
-  flex-direction: row;
-  justify-content: flex-start;
-  gap: 0.5rem;
-  padding: 0.25rem 0;
-  text-align: left;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 0.65rem;
+  padding: 0.25rem 0 1rem;
 }
 
 .icon {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  margin-bottom: 0.35rem;
-  border: 1px solid var(--border);
-  border-radius: 50%;
+  height: 1.5em;
   color: var(--text-muted);
-  background: var(--surface-subtle);
-}
-
-.compact .icon {
-  width: auto;
-  height: auto;
-  margin: 0;
-  border: 0;
-  background: none;
 }
 
 .title {
-  margin: 0;
+  grid-column: 2;
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
+.empty:not(:has(.icon)) .title {
+  grid-column: 1 / -1;
+}
+
+h1.title {
+  font-size: 1.75rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+}
+
+.empty:has(h1) .icon {
+  display: none;
+}
+
+.empty:has(h1) .title {
+  grid-column: 1 / -1;
+}
+
+.empty:has(h1) .body,
+.empty:has(h1) .action {
+  grid-column: 1 / -1;
+}
+
+.compact {
+  padding: 0;
 }
 
 .compact .title {
-  font-weight: 400;
   color: var(--text-muted);
+  font-weight: 400;
 }
 
 .body {
-  max-width: 34rem;
+  grid-column: 2;
+  max-width: 40rem;
   color: var(--text-muted);
 }
 
 .action {
-  margin-top: 0.75rem;
+  grid-column: 2;
+  margin-top: 1rem;
 }
