@@ -24,7 +24,7 @@ export function EmptyState({
     <div className={`${styles.empty} ${compact ? styles.compact : ''}`}>
       {icon && (
         <span className={styles.icon}>
-          <Icon name={icon} size={compact ? 16 : 20} />
+          <Icon name={icon} size={16} />
         </span>
       )}
       <Title className={styles.title}>{title}</Title>

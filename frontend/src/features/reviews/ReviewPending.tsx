@@ -1,4 +1,3 @@
-import { Spinner } from '../../components/Spinner.tsx';
 import { useElapsedSeconds } from '../../hooks/useElapsedSeconds.ts';
 import type { PullRequestRef } from '../../types/api.ts';
 import styles from './ReviewPending.module.css';
@@ -23,21 +22,14 @@ export function ReviewPending({ pr, force = false }: ReviewPendingProps) {
   const elapsed = useElapsedSeconds();
   return (
     <div className={styles.pending} role="status" aria-live="polite">
-      <div className={styles.header}>
-        <Spinner size={18} />
-        <div>
-          <p className={styles.title}>
-            {force ? 'Running a new review…' : 'Reviewing pull request…'}
-          </p>
-          <p className={styles.target}>
-            <code>
-              {pr.owner}/{pr.repo}#{pr.pullNumber}
-            </code>
-            <span aria-hidden="true"> · </span>
-            <span>{elapsed}s elapsed</span>
-          </p>
-        </div>
-      </div>
+      <p className={styles.title}>{force ? 'Running a new review…' : 'Reviewing pull request…'}</p>
+      <p className={styles.target}>
+        <code>
+          {pr.owner}/{pr.repo}#{pr.pullNumber}
+        </code>
+        <span aria-hidden="true"> · </span>
+        <span>{elapsed}s elapsed</span>
+      </p>
       <div className={styles.steps}>
         <p className={styles.stepsCaption}>What RepoPilot does (not live progress)</p>
         <ol>

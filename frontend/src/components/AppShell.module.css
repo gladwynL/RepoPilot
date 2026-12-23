@@ -7,12 +7,11 @@
 .skipLink {
   position: absolute;
   left: 0.75rem;
-  top: -3rem;
+  top: -4rem;
   z-index: 10;
   padding: 0.5rem 0.75rem;
-  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule-strong);
   background: var(--surface);
-  border: 1px solid var(--border);
 }
 
 .skipLink:focus {
@@ -20,63 +19,79 @@
 }
 
 .header {
-  position: sticky;
-  top: 0;
-  z-index: 5;
-  background: color-mix(in srgb, var(--surface) 92%, transparent);
-  backdrop-filter: saturate(1.5) blur(8px);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--rule-strong);
 }
 
-.headerInner {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  max-width: var(--content-width);
-  height: 3.5rem;
+.headerInner,
+.footerInner {
+  display: grid;
+  grid-template-columns: var(--gutter) minmax(0, 1fr);
+  width: 100%;
+  max-width: calc(var(--sheet-width) + 2 * var(--page-pad));
   margin: 0 auto;
-  padding: 0 1.25rem;
+  padding: 0 var(--page-pad);
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
+  height: 3.5rem;
   color: var(--text);
-  font-weight: 650;
-  font-size: 1.05rem;
-  letter-spacing: -0.01em;
+  font-size: 1.125rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
 }
 
 .brand:hover {
   text-decoration: none;
 }
 
+.bar {
+  display: flex;
+  align-items: stretch;
+  gap: 1rem;
+  min-width: 0;
+  padding-left: var(--gutter-gap);
+}
+
 .nav {
   display: flex;
-  align-items: center;
-  gap: 0.25rem;
+  align-items: stretch;
+  gap: 1.75rem;
   margin-right: auto;
 }
 
 .navLink {
-  padding: 0.35rem 0.65rem;
-  border-radius: var(--radius-sm);
+  position: relative;
+  display: flex;
+  align-items: center;
   color: var(--text-muted);
   font-weight: 500;
-  font-size: 0.925rem;
+}
+
+.navLink::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  background: var(--pencil);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 160ms ease-out;
 }
 
 .navLink:hover {
   color: var(--text);
-  background: var(--surface-hover);
   text-decoration: none;
 }
 
 .active {
   color: var(--text);
-  box-shadow: inset 0 -2px 0 var(--brand);
-  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+}
+
+.active::after {
+  transform: scaleX(1);
 }
 
 .user {
@@ -87,8 +102,7 @@
 }
 
 .avatar {
-  border-radius: 50%;
-  border: 1px solid var(--border);
+  border-radius: var(--radius);
 }
 
 .login {
@@ -102,22 +116,40 @@
 
 .repoLink {
   display: inline-flex;
-  padding: 0.4rem;
-  border-radius: var(--radius-sm);
+  align-items: center;
+  align-self: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-right: -0.65rem;
   color: var(--text-muted);
 }
 
 .repoLink:hover {
-  color: var(--text);
-  background: var(--surface-hover);
+  color: var(--pencil);
 }
 
 .main {
+  position: relative;
+  isolation: isolate;
   flex: 1;
   width: 100%;
-  max-width: var(--content-width);
+  max-width: calc(var(--sheet-width) + 2 * var(--page-pad));
   margin: 0 auto;
-  padding: 2rem 1.25rem 3rem;
+  padding: 0 var(--page-pad) 3.5rem;
+}
+
+/* The gutter rule: one continuous line that every page hangs its content on. */
+.main::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--page-pad) + var(--gutter));
+  width: 1px;
+  z-index: -1;
+  background: var(--rule);
+  pointer-events: none;
 }
 
 .main:focus {
@@ -125,29 +157,66 @@
 }
 
 .footer {
-  border-top: 1px solid var(--border-muted);
+  border-top: 1px solid var(--rule);
   color: var(--text-subtle);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
 }
 
-.footer p {
-  max-width: var(--content-width);
-  margin: 0 auto;
-  padding: 1rem 1.25rem;
+.footerInner p {
+  grid-column: 2;
+  padding: 1rem 0 1.25rem var(--gutter-gap);
+}
+
+@media (max-width: 960px) {
+  .headerInner {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .footerInner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .footerInner p {
+    grid-column: 1;
+  }
+
+  .main::before {
+    display: none;
+  }
 }
 
 @media (max-width: 560px) {
   .headerInner {
-    gap: 0.75rem;
-    padding: 0 1rem;
+    gap: 1.1rem;
   }
 
-  .brandName,
+  .nav {
+    gap: 1.1rem;
+  }
+
+  .bar {
+    gap: 0.5rem;
+  }
+
   .login {
     display: none;
   }
+}
 
-  .main {
-    padding: 1.25rem 1rem 2.5rem;
+/* With a signed-in user there is no room for the wordmark; the mark stays. */
+@media (max-width: 460px) {
+  .bar:has(.user) .avatar {
+    display: none;
+  }
+
+  .headerInner:has(.user) .brandName {
+    display: none;
+  }
+}
+
+@media (max-width: 350px) {
+  .brandName {
+    display: none;
   }
 }

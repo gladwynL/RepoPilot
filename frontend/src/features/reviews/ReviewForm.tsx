@@ -60,6 +60,7 @@ export function ReviewForm({ onSubmit, pending }: ReviewFormProps) {
       <fieldset className={styles.fieldset} disabled={pending}>
         <TextField
           label="Pull request URL"
+          side
           name="url"
           type="url"
           inputMode="url"
@@ -76,58 +77,61 @@ export function ReviewForm({ onSubmit, pending }: ReviewFormProps) {
           spellCheck={false}
         />
 
-        <div className={styles.divider} aria-hidden="true">
-          <span>or enter the details</span>
-        </div>
-
-        <div className={styles.row}>
-          <TextField
-            label="Owner"
-            name="owner"
-            mono
-            placeholder="e.g. octocat"
-            value={values.owner}
-            error={errors.owner}
-            onChange={updateField('owner')}
-            autoComplete="off"
-            spellCheck={false}
-          />
-          <span className={styles.slash} aria-hidden="true">
-            /
+        <div className={styles.details}>
+          <span className={styles.alternative} aria-hidden="true">
+            or enter the details
           </span>
-          <TextField
-            label="Repository"
-            name="repo"
-            mono
-            placeholder="e.g. Hello-World"
-            value={values.repo}
-            error={errors.repo}
-            onChange={updateField('repo')}
-            autoComplete="off"
-            spellCheck={false}
-          />
-          <TextField
-            label="PR number"
-            name="pullNumber"
-            mono
-            inputMode="numeric"
-            placeholder="e.g. 42"
-            value={values.pullNumber}
-            error={errors.pullNumber}
-            onChange={updateField('pullNumber')}
-            autoComplete="off"
-            className={styles.number}
-          />
+          <div className={styles.row}>
+            <TextField
+              label="Owner"
+              name="owner"
+              mono
+              placeholder="e.g. octocat"
+              value={values.owner}
+              error={errors.owner}
+              onChange={updateField('owner')}
+              autoComplete="off"
+              spellCheck={false}
+            />
+            <span className={styles.joiner} aria-hidden="true">
+              /
+            </span>
+            <TextField
+              label="Repository"
+              name="repo"
+              mono
+              placeholder="e.g. Hello-World"
+              value={values.repo}
+              error={errors.repo}
+              onChange={updateField('repo')}
+              autoComplete="off"
+              spellCheck={false}
+            />
+            <span className={styles.joiner} aria-hidden="true">
+              #
+            </span>
+            <TextField
+              label="PR number"
+              name="pullNumber"
+              mono
+              inputMode="numeric"
+              placeholder="e.g. 42"
+              value={values.pullNumber}
+              error={errors.pullNumber}
+              onChange={updateField('pullNumber')}
+              autoComplete="off"
+            />
+          </div>
         </div>
       </fieldset>
 
       <div className={styles.footer}>
-        <p className={styles.note}>
-          Stored reviews of the same commit are reused; otherwise this runs a new AI review.
-        </p>
         <Button type="submit" variant="primary" loading={pending}>
           {pending ? 'Reviewing…' : 'Review pull request'}
         </Button>
+        <p className={styles.note}>
+          Stored reviews of the same commit are reused; otherwise this runs a new AI review.
+        </p>
       </div>
     </form>
   );

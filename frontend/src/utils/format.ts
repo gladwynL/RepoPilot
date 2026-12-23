@@ -10,9 +10,15 @@ export function formatFileReference(
   lineStart: number | null,
   lineEnd: number | null,
 ): string {
-  if (lineStart === null) return file;
-  if (lineEnd === null || lineEnd === lineStart) return `${file}:${lineStart}`;
-  return `${file}:${lineStart}–${lineEnd}`;
+  const lines = formatLineRange(lineStart, lineEnd);
+  return lines ? `${file}:${lines}` : file;
+}
+
+/** `42`, `42–48`, or null when the finding has no line reference. */
+export function formatLineRange(lineStart: number | null, lineEnd: number | null): string | null {
+  if (lineStart === null) return null;
+  if (lineEnd === null || lineEnd === lineStart) return String(lineStart);
+  return `${lineStart}–${lineEnd}`;
 }
 
 const dateTimeFormat = new Intl.DateTimeFormat(undefined, {

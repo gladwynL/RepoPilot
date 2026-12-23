@@ -1,7 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Badge } from '../../components/Badge.tsx';
-import { Card } from '../../components/Card.tsx';
 import { Icon } from '../../components/Icon.tsx';
 import type { StoredReview } from '../../types/api.ts';
 import { formatDateTime, shortSha } from '../../utils/format.ts';
@@ -15,6 +14,8 @@ interface ReviewViewProps {
   stored: StoredReview;
   /** From the POST response; unknown (undefined) when the review was loaded by ID. */
   cached?: boolean;
+  /** Link back to where the reader came from; hangs in the gutter. */
+  back?: ReactNode;
   /** Extra header content, e.g. the re-run button. */
   actions?: ReactNode;
   /** Shown between the header and the review body, e.g. re-run progress or errors. */
@@ -22,27 +23,17 @@ interface ReviewViewProps {
 }
 
 /** The single presentation of a review, used for fresh, cached, and historical reviews alike. */
-export function ReviewView({ stored, cached, actions, notice }: ReviewViewProps) {
+export function ReviewView({ stored, cached, back, actions, notice }: ReviewViewProps) {
   const { review } = stored;
   const pr = review.pull_request;
 
   return (
-    <div className={styles.view}>
-      <Card as="section" className={styles.header} aria-labelledby="review-title">
+    <>
+      <section className={styles.header} aria-labelledby="review-title">
+        <div className={styles.back}>{back}</div>
         <div className={styles.headerMain}>
-          <p className={styles.eyebrow}>Pull request review</p>
-          <h1 id="review-title" className={styles.title}>
-            <a href={pullRequestUrl(pr)} target="_blank" rel="noreferrer">
-              <span className={styles.repo}>
-                {pr.owner}/{pr.repo}
-              </span>{' '}
-              <span className={styles.number}>#{pr.number}</span>
-              <Icon name="external" size={14} className={styles.externalIcon} />
-              <span className="visually-hidden"> (opens GitHub in a new tab)</span>
-            </a>
-          </h1>
-
           <div className={styles.badges}>
+            <p className={styles.eyebrow}>Pull request review</p>
             {cached === true && (
               <Badge
                 tone="success"
@@ -58,13 +49,23 @@ export function ReviewView({ stored, cached, actions, notice }: ReviewViewProps)
               </Badge>
             )}
             {stored.is_current ? (
-              <Badge tone="neutral">Current</Badge>
+              <Badge icon={<Icon name="check" size={13} />}>Current</Badge>
             ) : (
               <Badge tone="warning" icon={<Icon name="history" size={12} />}>
                 Superseded
               </Badge>
             )}
           </div>
+          <h1 id="review-title" className={styles.title}>
+            <a href={pullRequestUrl(pr)} target="_blank" rel="noreferrer">
+              <span className={styles.repo}>
+                {pr.owner}/{pr.repo}
+              </span>{' '}
+              <span className={styles.number}>#{pr.number}</span>
+              <Icon name="external" size={14} className={styles.externalIcon} />
+              <span className="visually-hidden"> (opens GitHub in a new tab)</span>
+            </a>
+          </h1>
 
           <dl className={styles.facts}>
             <div>
@@ -113,25 +114,19 @@ export function ReviewView({ stored, cached, actions, notice }: ReviewViewProps)
           {actions && <div className={styles.actions}>{actions}</div>}
         </div>
         <div className={styles.headerRisk}>
-          <RiskIndicator level={review.risk_level} />
+          <RiskIndicator level={review.risk_level} findings={review.findings} />
         </div>
-      </Card>
+      </section>
 
-      {notice}
+      {notice && <div className={styles.notice}>{notice}</div>}
 
-      <div className={styles.layout}>
-        <div className={styles.primary}>
-          <SummarySection summary={review.summary} />
-          <FindingsSection
-            findings={review.findings}
-            reviewedAnything={review.reviewed_files.length > 0}
-          />
-        </div>
-        <aside className={styles.secondary} aria-label="Tests and coverage">
-          <TestSuggestionsSection suggestions={review.test_suggestions} />
-          <CoverageSection coverage={review} />
-        </aside>
-      </div>
-    </div>
+      <SummarySection summary={review.summary} />
+      <FindingsSection
+        findings={review.findings}
+        reviewedAnything={review.reviewed_files.length > 0}
+      />
+      <TestSuggestionsSection suggestions={review.test_suggestions} />
+      <CoverageSection coverage={review} />
+    </>
   );
 }

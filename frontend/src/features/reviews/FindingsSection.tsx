@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { SectionCard } from '../../components/Card.tsx';
+import { Section } from '../../components/Section.tsx';
 import { EmptyState } from '../../components/EmptyState.tsx';
 import { SelectField } from '../../components/Field.tsx';
 import { Button } from '../../components/Button.tsx';
@@ -35,10 +35,21 @@ export function FindingsSection({ findings, reviewedAnything }: FindingsSectionP
   const showFilters = findings.length > 1 && (severities.length > 1 || categories.length > 1);
 
   return (
-    <SectionCard
+    <Section
       id="findings-heading"
       title="Findings"
       meta={filtering ? `${visible.length} of ${findings.length}` : findings.length}
+      bleed={
+        visible.length > 0 && (
+          <ol className={styles.findingList}>
+            {visible.map((finding, index) => (
+              <li key={`${finding.file}:${finding.line_start}:${finding.title}:${index}`}>
+                <FindingCard finding={finding} />
+              </li>
+            ))}
+          </ol>
+        )
+      }
     >
       {findings.length === 0 ? (
         reviewedAnything ? (
@@ -91,19 +102,9 @@ export function FindingsSection({ findings, reviewedAnything }: FindingsSectionP
             </div>
           )}
           <p className={styles.help}>{CONFIDENCE_HELP}</p>
-          {visible.length === 0 ? (
-            <EmptyState compact title="No findings match these filters." />
-          ) : (
-            <ol className={styles.findingList}>
-              {visible.map((finding, index) => (
-                <li key={`${finding.file}:${finding.line_start}:${finding.title}:${index}`}>
-                  <FindingCard finding={finding} />
-                </li>
-              ))}
-            </ol>
-          )}
+          {visible.length === 0 && <EmptyState compact title="No findings match these filters." />}
         </>
       )}
-    </SectionCard>
+    </Section>
   );
 }

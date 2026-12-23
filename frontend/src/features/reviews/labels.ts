@@ -1,4 +1,3 @@
-import type { Tone } from '../../components/Badge.tsx';
 import type { FindingCategory, RiskLevel, Severity, SkipReason } from '../../types/api.ts';
 
 export const SEVERITY_ORDER: Severity[] = ['critical', 'high', 'medium', 'low'];
@@ -8,13 +7,6 @@ export const SEVERITY_LABEL: Record<Severity, string> = {
   high: 'High',
   medium: 'Medium',
   low: 'Low',
-};
-
-export const SEVERITY_TONE: Record<Severity, Tone> = {
-  critical: 'danger',
-  high: 'severe',
-  medium: 'warning',
-  low: 'info',
 };
 
 export const CATEGORY_LABEL: Record<FindingCategory, string> = {

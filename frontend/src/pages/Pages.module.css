@@ -1,68 +1,37 @@
-.stack {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
+/* Aligns stand-alone content (loading, errors, empty pages) with the sheet, clear of the gutter. */
+.onSheet {
+  padding: 1.5rem 0 1.5rem calc(var(--gutter) + var(--gutter-gap));
 }
 
-.formCard {
-  padding: 1.25rem 1.35rem;
+.page {
+  padding: 2.25rem 0 1.5rem calc(var(--gutter) + var(--gutter-gap));
 }
 
-.loadingRow,
-.loadingPage {
+.loading {
   display: flex;
   align-items: center;
   gap: 0.6rem;
   color: var(--text-muted);
 }
 
-.loadingRow {
-  padding: 1.25rem 1.1rem;
-}
-
-.loadingPage {
-  justify-content: center;
-  padding: 4rem 1rem;
-}
-
-.flushTable {
-  margin: -1.1rem;
-  overflow: hidden;
-  border-radius: 0 0 var(--radius-md) var(--radius-md);
-}
-
-.breadcrumb {
-  margin-bottom: 1rem;
-  font-size: 0.875rem;
-}
-
-.breadcrumb a {
+.back {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.4rem;
   color: var(--text-muted);
 }
 
-.breadcrumb a:hover {
-  color: var(--accent);
+.back:hover {
+  color: var(--pencil);
 }
 
 .actionNote {
-  color: var(--text-subtle);
-  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
 }
 
-.filterCard {
-  margin-bottom: 1rem;
-  padding: 1rem 1.1rem;
-}
-
-.resultsCard {
-  overflow: hidden;
-}
-
-.cardPadding {
-  padding: 1.1rem;
+.results {
+  border-top: 1px solid var(--rule-strong);
 }
 
 .pagination {
@@ -71,18 +40,23 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.75rem 1rem;
-  border-top: 1px solid var(--border);
-  background: var(--surface-subtle);
+  padding: 1rem 0 0 calc(var(--gutter) + var(--gutter-gap));
 }
 
 .pageInfo {
   color: var(--text-muted);
-  font-size: 0.85rem;
   font-variant-numeric: tabular-nums;
 }
 
 .pageButtons {
   display: flex;
   gap: 0.5rem;
+}
+
+@media (max-width: 960px) {
+  .onSheet,
+  .page,
+  .pagination {
+    padding-left: 0;
+  }
 }

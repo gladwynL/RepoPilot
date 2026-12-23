@@ -1,6 +1,6 @@
 import styles from './BrandMark.module.css';
 
-/** RepoPilot logo: a pull-request glyph on a rounded tile. Decorative (label the parent). */
+/** RepoPilot logo: a line of text beside a gutter, with an editor's insertion caret. Decorative. */
 export function BrandMark({ size = 26 }: { size?: number }) {
   return (
     <svg
@@ -11,12 +11,11 @@ export function BrandMark({ size = 26 }: { size?: number }) {
       aria-hidden="true"
       focusable="false"
     >
-      <rect width="24" height="24" rx="6" className={styles.bg} />
-      <g fill="none" strokeWidth="1.8" strokeLinecap="round" className={styles.fg}>
-        <circle cx="7.5" cy="6.5" r="1.9" />
-        <circle cx="7.5" cy="17.5" r="1.9" />
-        <circle cx="16.5" cy="17.5" r="1.9" />
-        <path d="M7.5 8.4v7.2M16.5 15.6V11a3 3 0 0 0-3-3h-2.8m0 0 1.8-1.8M10.7 8l1.8 1.8" />
+      <rect width="24" height="24" rx="2" className={styles.bg} />
+      <g fill="none" strokeWidth="2">
+        <path d="M7 0v24" strokeWidth="1.2" className={styles.gutter} />
+        <path d="M10.5 6h10" className={styles.line} />
+        <path d="m11 19 4.5-9 4.5 9" strokeWidth="2.4" className={styles.caret} />
       </g>
     </svg>
   );

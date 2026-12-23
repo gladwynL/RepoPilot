@@ -35,29 +35,33 @@ export default function ReviewDetailPage() {
       return isMissingResource(loaded.error) ? (
         <>
           <title>Review not found — RepoPilot</title>
-          <EmptyState
-            icon="search"
-            titleAs="h1"
-            title="Review not found"
-            action={
-              <Link to="/reviews" className={buttonClassName('secondary')}>
-                Browse review history
-              </Link>
-            }
-          >
-            No stored review has this ID. It may have been mistyped.
-          </EmptyState>
+          <div className={styles.page}>
+            <EmptyState
+              icon="search"
+              titleAs="h1"
+              title="Review not found"
+              action={
+                <Link to="/reviews" className={buttonClassName('secondary')}>
+                  Browse review history
+                </Link>
+              }
+            >
+              No stored review has this ID. It may have been mistyped.
+            </EmptyState>
+          </div>
         </>
       ) : (
         <>
           <title>Review unavailable — RepoPilot</title>
           <h1 className="visually-hidden">Review unavailable</h1>
-          <ErrorPanel error={loaded.error} onRetry={loaded.retry} />
+          <div className={styles.page}>
+            <ErrorPanel error={loaded.error} onRetry={loaded.retry} />
+          </div>
         </>
       );
     }
     return (
-      <div className={styles.loadingPage}>
+      <div className={`${styles.page} ${styles.loading}`}>
         <Spinner size={20} label="Loading review" />
         <span>Loading review…</span>
       </div>
@@ -70,14 +74,16 @@ export default function ReviewDetailPage() {
   return (
     <>
       <title>{`${pr.owner}/${pr.repo}#${pr.number} review — RepoPilot`}</title>
-      <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
-        <Link to="/reviews">
-          <Icon name="arrowLeft" size={14} /> Review history
-        </Link>
-      </nav>
       <ReviewView
         stored={stored}
         cached={fromRun?.cached}
+        back={
+          <nav aria-label="Breadcrumb">
+            <Link to="/reviews" className={styles.back}>
+              <Icon name="arrowLeft" size={14} /> Review history
+            </Link>
+          </nav>
+        }
         actions={
           <>
             <Button

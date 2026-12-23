@@ -6,12 +6,14 @@ interface FieldShellProps {
   label: string;
   hint?: ReactNode;
   error?: string;
+  /** Hang the label in the page gutter instead of stacking it above the control. */
+  side?: boolean;
   children: ReactNode;
 }
 
-function FieldShell({ id, label, hint, error, children }: FieldShellProps) {
+function FieldShell({ id, label, hint, error, side = false, children }: FieldShellProps) {
   return (
-    <div className={styles.field}>
+    <div className={side ? styles.side : styles.field}>
       <label htmlFor={id} className={styles.label}>
         {label}
       </label>
@@ -41,6 +43,7 @@ interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 'id
   hint?: ReactNode;
   error?: string;
   mono?: boolean;
+  side?: boolean;
 }
 
 export function TextField({
@@ -48,12 +51,13 @@ export function TextField({
   hint,
   error,
   mono = false,
+  side,
   className,
   ...rest
 }: TextFieldProps) {
   const id = useId();
   return (
-    <FieldShell id={id} label={label} hint={hint} error={error}>
+    <FieldShell id={id} label={label} hint={hint} error={error} side={side}>
       <input
         id={id}
         className={[styles.control, mono ? styles.mono : '', className].filter(Boolean).join(' ')}

@@ -1,56 +1,71 @@
+/* Self-hosted so the page needs no third-party origin (the production CSP allows only 'self'). */
+@font-face {
+  font-family: 'Schibsted Grotesk';
+  font-weight: 400 900;
+  font-display: swap;
+  src: url('@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2')
+    format('woff2');
+}
+
+@font-face {
+  font-family: 'Commit Mono';
+  font-weight: 400;
+  font-display: swap;
+  src: url('@fontsource/commit-mono/files/commit-mono-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Commit Mono';
+  font-weight: 600;
+  font-display: swap;
+  src: url('@fontsource/commit-mono/files/commit-mono-latin-600-normal.woff2') format('woff2');
+}
+
+/*
+ * Visual language: an editor's marked-up proof. Black ink on a white sheet, one gutter that runs
+ * the height of every page (side heads, line numbers, commits), and blue pencil reserved for what
+ * a reader can act on: links, controls, and suggested fixes.
+ */
 :root {
   color-scheme: light;
 
-  --bg: #f6f8fa;
+  --bg: #ffffff;
   --surface: #ffffff;
-  --surface-subtle: #f6f8fa;
-  --surface-hover: #eef1f4;
-  --border: #d1d9e0;
-  --border-muted: #e1e6eb;
-  --text: #1f2328;
-  --text-muted: #59636e;
-  --text-subtle: #6e7781;
-  --accent: #0969da;
-  --accent-hover: #0550ae;
-  --accent-contrast: #ffffff;
-  --accent-subtle: #ddf4ff;
-  --focus-ring: #0969da;
-  --brand: #1a7f37;
+  --surface-subtle: #f5f5f3;
+  --surface-hover: #f3f4fb;
+  --rule: #dcdde0;
+  --rule-strong: #17181b;
+  --control-border: #85888f;
+  --text: #17181b;
+  --text-muted: #53565d;
+  --text-subtle: #676a72;
+  --pencil: #2438c9;
+  --pencil-hover: #17269a;
+  --pencil-contrast: #ffffff;
+  --pencil-bg: #eceffd;
+  --focus-ring: #2438c9;
+  --code-bg: #efefec;
 
-  /* Tones used by badges, alerts, and risk indicators (text on subtle background). */
-  --neutral-fg: #59636e;
-  --neutral-bg: #eef1f4;
-  --neutral-border: #d1d9e0;
-  --info-fg: #0550ae;
-  --info-bg: #ddf4ff;
-  --info-border: #b6e3ff;
-  --success-fg: #116329;
-  --success-bg: #dafbe1;
-  --success-border: #aceebb;
-  --warning-fg: #7d4e00;
-  --warning-bg: #fff8c5;
-  --warning-border: #eed888;
-  --severe-fg: #953800;
-  --severe-bg: #fff1e5;
-  --severe-border: #ffd8b5;
-  --danger-fg: #a40e26;
-  --danger-bg: #ffebe9;
-  --danger-border: #ffcecb;
+  /* Severity and status inks. Always paired with a word or a shape. */
+  --low: #46607f;
+  --medium: #855800;
+  --high: #b03f08;
+  --critical: #b00d2e;
+  --success: #1c6b3c;
+  --track: #dcdde0;
 
-  --font-sans:
-    -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
-  --font-mono:
-    ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, 'Liberation Mono', monospace;
+  --font-sans: 'Schibsted Grotesk', 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-mono: 'Commit Mono', ui-monospace, Menlo, Consolas, monospace;
 
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --shadow-sm: 0 1px 0 rgb(31 35 40 / 4%);
-  --shadow-md: 0 3px 12px rgb(31 35 40 / 8%);
-  --content-width: 1120px;
+  --radius: 2px;
+  --sheet-width: 82rem;
+  --page-pad: 2rem;
+  --gutter: 9.5rem;
+  --gutter-gap: 2rem;
+  --margin-notes: 22rem;
 
   font-family: var(--font-sans);
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--text);
   background-color: var(--bg);
@@ -61,43 +76,37 @@
   :root {
     color-scheme: dark;
 
-    --bg: #0d1117;
-    --surface: #151b23;
-    --surface-subtle: #10151c;
-    --surface-hover: #1c2330;
-    --border: #3d444d;
-    --border-muted: #2a313c;
-    --text: #e6edf3;
-    --text-muted: #9198a1;
-    --text-subtle: #7d8590;
-    --accent: #4493f8;
-    --accent-hover: #6cb0ff;
-    --accent-contrast: #0d1117;
-    --accent-subtle: #121d2f;
-    --focus-ring: #4493f8;
-    --brand: #3fb950;
+    --bg: #141517;
+    --surface: #141517;
+    --surface-subtle: #1c1d20;
+    --surface-hover: #1d1f2b;
+    --rule: #32343a;
+    --rule-strong: #8d9098;
+    --control-border: #73767e;
+    --text: #ececea;
+    --text-muted: #abaeb5;
+    --text-subtle: #9396a0;
+    --pencil: #a3b0ff;
+    --pencil-hover: #c3cbff;
+    --pencil-contrast: #141517;
+    --pencil-bg: #20243f;
+    --focus-ring: #a3b0ff;
+    --code-bg: #26282c;
 
-    --neutral-fg: #9198a1;
-    --neutral-bg: #212830;
-    --neutral-border: #3d444d;
-    --info-fg: #79c0ff;
-    --info-bg: #0c2d6b66;
-    --info-border: #1f6feb66;
-    --success-fg: #56d364;
-    --success-bg: #03361566;
-    --success-border: #23863666;
-    --warning-fg: #e3b341;
-    --warning-bg: #4b290066;
-    --warning-border: #9e6a0366;
-    --severe-fg: #ffa657;
-    --severe-bg: #5a1e0266;
-    --severe-border: #bd561d66;
-    --danger-fg: #ff7b72;
-    --danger-bg: #67060c66;
-    --danger-border: #da363366;
+    --low: #9db8d6;
+    --medium: #e0b252;
+    --high: #f5945c;
+    --critical: #ff7d90;
+    --success: #7fcf9c;
+    --track: #3a3c43;
+  }
+}
 
-    --shadow-sm: 0 1px 0 rgb(1 4 9 / 30%);
-    --shadow-md: 0 8px 24px rgb(1 4 9 / 40%);
+/* Below this width the gutter folds away and side heads sit above their content. */
+@media (max-width: 960px) {
+  :root {
+    --page-pad: 1.25rem;
+    --gutter-gap: 0px;
   }
 }
 
@@ -130,12 +139,13 @@ p {
 }
 
 a {
-  color: var(--accent);
+  color: var(--pencil);
   text-decoration: none;
 }
 
 a:hover {
   text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 code,
@@ -148,7 +158,7 @@ pre {
 :focus-visible {
   outline: 2px solid var(--focus-ring);
   outline-offset: 2px;
-  border-radius: 4px;
+  border-radius: var(--radius);
 }
 
 .visually-hidden {

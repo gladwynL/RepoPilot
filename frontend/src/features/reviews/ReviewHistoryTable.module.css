@@ -1,52 +1,52 @@
-.scroll {
-  overflow-x: auto;
-}
-
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
 }
 
 .table th {
-  padding: 0.6rem 1rem;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface-subtle);
+  padding: 0.65rem 1.5rem 0.65rem 0;
+  border-bottom: 1px solid var(--rule-strong);
   color: var(--text-muted);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-size: 0.875rem;
+  font-weight: 500;
   text-align: left;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
 .table td {
-  padding: 0.75rem 1rem;
-  border-bottom: 1px solid var(--border-muted);
-  vertical-align: middle;
+  padding: 0.95rem 1.5rem 0.95rem 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: baseline;
+}
+
+.table th:first-child,
+.table td:first-child {
+  width: var(--gutter);
+}
+
+.table th:nth-child(2),
+.table td:nth-child(2) {
+  padding-left: var(--gutter-gap);
+}
+
+.table th:last-child,
+.table td:last-child {
+  width: 7rem;
+  padding-right: 0;
 }
 
 .table tbody tr {
   position: relative;
-}
-
-.table tbody tr:last-child td {
-  border-bottom: 0;
+  transition: background-color 100ms ease;
 }
 
 .table tbody tr:hover {
   background: var(--surface-hover);
 }
 
-.prCell {
-  min-width: 14rem;
-}
-
 /* The link covers the whole row so any part of it is clickable. */
 .prLink {
   color: var(--text);
-  font-weight: 600;
   overflow-wrap: anywhere;
 }
 
@@ -57,8 +57,11 @@
 }
 
 .prLink:hover {
-  color: var(--accent);
   text-decoration: none;
+}
+
+.table tbody tr:hover .prLink {
+  color: var(--pencil);
 }
 
 .prLink:focus-visible {
@@ -68,24 +71,32 @@
 .prLink:focus-visible::after {
   outline: 2px solid var(--focus-ring);
   outline-offset: -2px;
-  border-radius: var(--radius-sm);
 }
 
 .repo {
   font-family: var(--font-mono);
-  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 .number {
   color: var(--text-muted);
-  font-weight: 400;
+  font-family: var(--font-mono);
 }
 
 .sha {
-  display: block;
-  margin-top: 0.1rem;
-  color: var(--text-subtle);
-  font-size: 0.78rem;
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+/* A superseded run is struck from the record but stays legible and clickable. */
+.superseded .sha {
+  text-decoration: line-through;
+}
+
+.superseded .repo {
+  color: var(--text-muted);
+  font-weight: 400;
 }
 
 .count {
@@ -94,7 +105,7 @@
 
 .model {
   color: var(--text-muted);
-  font-size: 0.8rem;
+  font-size: 0.875rem;
   white-space: nowrap;
 }
 
@@ -103,7 +114,14 @@
   white-space: nowrap;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1160px) {
+  .table th,
+  .table td {
+    padding-right: 1rem;
+  }
+}
+
+@media (max-width: 960px) {
   .table thead {
     position: absolute;
     width: 1px;
@@ -114,24 +132,23 @@
 
   .table,
   .table tbody,
-  .table tr,
   .table td {
     display: block;
   }
 
   .table tbody tr {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0.5rem 1rem;
-    padding: 0.9rem 1rem;
-    border-bottom: 1px solid var(--border-muted);
+    grid-template-columns: 1.4fr 0.7fr 1.2fr 1.6fr 1fr;
+    gap: 0.65rem 1.25rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--rule);
   }
 
-  .table tbody tr:last-child {
-    border-bottom: 0;
-  }
-
-  .table td {
+  .table td,
+  .table td:first-child,
+  .table td:nth-child(2),
+  .table td:last-child {
+    width: auto;
     padding: 0;
     border: 0;
   }
@@ -140,15 +157,18 @@
     content: attr(data-label);
     display: block;
     color: var(--text-subtle);
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-size: 0.8125rem;
+    font-weight: 400;
   }
 
-  .prCell {
-    grid-column: 1 / -1;
-    min-width: 0;
+  .table td.prCell {
+    grid-row: 1;
+    grid-column: 1 / 5;
+  }
+
+  .table td.shaCell {
+    grid-row: 1;
+    grid-column: 5;
   }
 
   .date {
@@ -159,5 +179,27 @@
 @media (max-width: 640px) {
   .table tbody tr {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .table td.prCell {
+    grid-column: 1 / -1;
+  }
+
+  .table td.shaCell {
+    grid-row: 4;
+    grid-column: 2;
+  }
+
+  .table td.statusCell {
+    grid-row: 4;
+    grid-column: 1;
+  }
+
+  .table td.statusCell::before {
+    display: none;
+  }
+
+  .date {
+    font-size: 0.9375rem;
   }
 }

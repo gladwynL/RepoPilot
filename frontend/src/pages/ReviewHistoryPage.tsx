@@ -3,7 +3,6 @@ import { listReviews } from '../api/reviews.ts';
 import { Alert } from '../components/Alert.tsx';
 import { Button } from '../components/Button.tsx';
 import { buttonClassName } from '../components/buttonClassName.ts';
-import { Card } from '../components/Card.tsx';
 import { EmptyState } from '../components/EmptyState.tsx';
 import { ErrorPanel } from '../components/ErrorPanel.tsx';
 import { PageHeader } from '../components/PageHeader.tsx';
@@ -71,19 +70,17 @@ export default function ReviewHistoryPage() {
         description="Every stored review, newest first. Re-runs of the same commit are kept; the latest one is marked current."
       />
 
-      <Card className={styles.filterCard}>
-        {/* Re-mount when the URL changes (e.g. back/forward) so inputs match the applied filters. */}
-        <HistoryFilters
-          key={`${filters.owner}|${filters.repo}|${filters.pr}`}
-          initial={filters}
-          onApply={applyFilters}
-          onClear={clear}
-        />
-      </Card>
+      {/* Re-mount when the URL changes (e.g. back/forward) so inputs match the applied filters. */}
+      <HistoryFilters
+        key={`${filters.owner}|${filters.repo}|${filters.pr}`}
+        initial={filters}
+        onApply={applyFilters}
+        onClear={clear}
+      />
 
-      <Card className={styles.resultsCard}>
+      <div className={styles.results}>
         {!filtersValid ? (
-          <div className={styles.cardPadding}>
+          <div className={styles.onSheet}>
             <Alert
               tone="warning"
               title="Invalid filters"
@@ -97,34 +94,36 @@ export default function ReviewHistoryPage() {
             </Alert>
           </div>
         ) : history.status === 'loading' ? (
-          <div className={styles.loadingRow}>
+          <div className={`${styles.onSheet} ${styles.loading}`}>
             <Spinner label="Loading review history" />
             <span>Loading review history…</span>
           </div>
         ) : history.status === 'error' ? (
-          <div className={styles.cardPadding}>
+          <div className={styles.onSheet}>
             <ErrorPanel error={history.error} onRetry={history.retry} />
           </div>
         ) : history.data.items.length === 0 ? (
-          hasFilters || page > 1 ? (
-            <EmptyState icon="search" title="No matching reviews">
-              {page > 1
-                ? 'There are no reviews on this page.'
-                : 'No stored reviews match these filters.'}
-            </EmptyState>
-          ) : (
-            <EmptyState
-              icon="history"
-              title="No reviews yet"
-              action={
-                <Link to="/" className={buttonClassName('primary')}>
-                  Review a pull request
-                </Link>
-              }
-            >
-              Completed reviews are stored and listed here.
-            </EmptyState>
-          )
+          <div className={styles.onSheet}>
+            {hasFilters || page > 1 ? (
+              <EmptyState icon="search" title="No matching reviews">
+                {page > 1
+                  ? 'There are no reviews on this page.'
+                  : 'No stored reviews match these filters.'}
+              </EmptyState>
+            ) : (
+              <EmptyState
+                icon="history"
+                title="No reviews yet"
+                action={
+                  <Link to="/" className={buttonClassName('primary')}>
+                    Review a pull request
+                  </Link>
+                }
+              >
+                Completed reviews are stored and listed here.
+              </EmptyState>
+            )}
+          </div>
         ) : (
           <>
             <ReviewHistoryTable reviews={history.data.items} caption="Stored reviews" />
@@ -147,7 +146,7 @@ export default function ReviewHistoryPage() {
             </nav>
           </>
         )}
-      </Card>
+      </div>
     </>
   );
 }
