@@ -302,6 +302,8 @@ def test_logout_clears_the_session(harness: AuthHarness) -> None:
 def test_tampered_session_cookie_is_ignored(harness: AuthHarness) -> None:
     harness.sign_in()
     cookie = harness.client.cookies[SESSION_COOKIE_NAME]
+    # Setting a cookie without a domain adds a second one, so drop the genuine cookie first.
+    harness.client.cookies.clear()
     harness.client.cookies.set(SESSION_COOKIE_NAME, "x" + cookie[1:])
 
     assert harness.me()["user"] is None
